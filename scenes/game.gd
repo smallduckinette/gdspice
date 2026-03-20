@@ -1,8 +1,13 @@
+##############
+# game.gd
+##############
+
 extends Node2D
 
 @onready var present_scene = preload("res://scenes/present.tscn")
 @onready var shark_scene = preload("res://scenes/shark.tscn")
 @onready var octopus_scene = preload("res://scenes/octopus.tscn")
+@onready var ui = $Ui
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,6 +16,12 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+ 
+func score() -> void:
+	ui.add_score()
+	
+func gameover() -> void:
+	ui.game_over()
 
 func _on_timer_timeout() -> void:
 	# Presents

@@ -1,4 +1,10 @@
+##############
+# octopus.gd
+##############
+
 extends Area2D
+
+@export var objType = "Monster"
 
 @onready var bullet_scene = preload("res://scenes/bullet.tscn")
 @onready var speed = randf_range(50, 300)
@@ -27,4 +33,5 @@ func _on_timer_timeout() -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	if "objType" in area and area.objType == "Bullet":
+		get_parent().score()
 		queue_free()

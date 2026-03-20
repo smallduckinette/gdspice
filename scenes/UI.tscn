@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b8g8fcjsslii4"]
+
+[node name="Ui" type="CanvasLayer"]
+
+[node name="Label" type="Label" parent="."]
+offset_right = 377.0
+offset_bottom = 125.0
+
+[node name="MessageLabel" type="Label" parent="."]
+offset_left = 103.0
+offset_top = 154.0
+offset_right = 731.0
+offset_bottom = 385.0

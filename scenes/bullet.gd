@@ -1,3 +1,7 @@
+##############
+# bullet.gd
+##############
+
 extends Area2D
 
 @export var velocity = Vector2(0, 0)

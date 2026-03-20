@@ -1,4 +1,10 @@
+##############
+# shark.gd
+##############
+
 extends Area2D
+
+@export var objType = "Monster"
 
 @onready var x = randf_range(50, 1000)
 @onready var amplitude = randf_range(20, 200)
@@ -18,4 +24,5 @@ func _process(delta: float) -> void:
 		
 func _on_area_entered(area: Area2D) -> void:
 	if "objType" in area and area.objType == "Bullet":
+		get_parent().score()
 		queue_free()

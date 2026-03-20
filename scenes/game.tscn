@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://dkk1oao1pr6vi"]
+[gd_scene load_steps=5 format=3 uid="uid://dkk1oao1pr6vi"]
 
 [ext_resource type="PackedScene" uid="uid://ekxqsf6jp1tm" path="res://scenes/spaceship.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://cpnatlbgjp30c" path="res://scenes/game.gd" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://b8g8fcjsslii4" path="res://scenes/UI.tscn" id="3_lbhrr"]
+[ext_resource type="Script" uid="uid://dyvikpx0nq0lo" path="res://scenes/ui.gd" id="4_iywne"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_yqjtg")
@@ -11,5 +13,8 @@ position = Vector2(579, 520)
 
 [node name="Timer" type="Timer" parent="."]
 autostart = true
+
+[node name="Ui" parent="." instance=ExtResource("3_lbhrr")]
+script = ExtResource("4_iywne")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
