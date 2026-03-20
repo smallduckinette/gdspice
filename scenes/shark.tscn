@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://cjoofmyiney3d"]
+
+[ext_resource type="Script" uid="uid://c5dt35gkx7t03" path="res://scenes/shark.gd" id="1_v5iaq"]
+[ext_resource type="Texture2D" uid="uid://baliq8kdd8iok" path="res://assets/shark.png" id="2_po4rd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_inbs7"]
+size = Vector2(53, 27)
+
+[node name="Shark" type="Area2D"]
+script = ExtResource("1_v5iaq")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_po4rd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_inbs7")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

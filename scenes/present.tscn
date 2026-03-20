@@ -1,11 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://cpf6gxouvuolf"]
+[gd_scene load_steps=4 format=3 uid="uid://cpf6gxouvuolf"]
 
 [ext_resource type="Texture2D" uid="uid://dwx3t2gi270dg" path="res://assets/present.png" id="1_n7t4p"]
+[ext_resource type="Script" uid="uid://bujury1gpkp5y" path="res://scenes/present.gd" id="1_v2viy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v2viy"]
 size = Vector2(47, 51)
 
 [node name="Present" type="Area2D"]
+script = ExtResource("1_v2viy")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_n7t4p")
@@ -13,3 +15,9 @@ texture = ExtResource("1_n7t4p")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_v2viy")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-9, 0)
+rect = Rect2(-93, -90, 192, 184)
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

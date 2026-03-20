@@ -1,20 +1,21 @@
-extends CharacterBody2D
+extends Area2D
 
 @onready var is_shooting = false
 @onready var last_shoot_time = Time.get_unix_time_from_system()
 @onready var bullet_scene = preload("res://scenes/bullet.tscn")
+@onready var shooting_rate = 0.5
+@onready var velocity = Vector2(0, 0)
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
-const SHOOTING_RATE = 0.5
 
-func _physics_process(delta: float) -> void:
-	if is_shooting and Time.get_unix_time_from_system() > last_shoot_time + SHOOTING_RATE:
+func _process(delta: float) -> void:
+	if is_shooting and Time.get_unix_time_from_system() > last_shoot_time + shooting_rate:
 		_fire_bullet()
 		last_shoot_time = Time.get_unix_time_from_system()
 
 	velocity = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down") * SPEED
-	move_and_slide()
+	position += velocity * delta
 
 func _input(event: InputEvent) -> void:
 	if event.is_action("ui_accept"):
@@ -24,4 +25,12 @@ func _fire_bullet() -> void:
 	var bullet = bullet_scene.instantiate()
 	bullet.global_position = global_position + Vector2(0, -20)
 	bullet.velocity = Vector2(0, -200)
+	bullet.objType = "Bullet"
 	get_parent().add_child(bullet)
+
+
+func _on_area_entered(area: Area2D) -> void:
+	if "objType" in area and area.objType == "Present":
+		print("Present")
+		area.queue_free()
+		shooting_rate * 0.9
