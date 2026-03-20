@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://ekxqsf6jp1tm"]
+
+[ext_resource type="Script" uid="uid://vsmdfyvwqd05" path="res://scenes/spaceship.gd" id="1_ae4p7"]
+[ext_resource type="Texture2D" uid="uid://clvhh4x8vmg4e" path="res://assets/spaceship.png" id="1_yqmju"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xs8u7"]
+radius = 16.0
+height = 94.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v0rat"]
+size = Vector2(73, 32)
+
+[node name="Spaceship" type="CharacterBody2D"]
+script = ExtResource("1_ae4p7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_yqmju")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_xs8u7")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(1.5, 23)
+shape = SubResource("RectangleShape2D_v0rat")
